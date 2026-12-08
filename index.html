@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>MagicDR | Cine y series</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090b12;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6%;
+      background: #10131d;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .logo { font-size: 27px; font-weight: 900; color: #ff3155; }
+    .logo span { color: white; }
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+    .hero {
+      min-height: 390px;
+      padding: 85px 7%;
+      background: linear-gradient(90deg, #10131d 15%, #10131dcc 55%, #10131d44),
+      radial-gradient(circle at 80% 40%, #84233d, #171a2a 60%);
+      display: flex;
+      align-items: center;
+    }
+    .hero-content { max-width: 570px; }
+    .tag { color: #ff4967; font-weight: bold; letter-spacing: 2px; }
+    h1 { font-size: clamp(38px, 7vw, 65px); margin: 15px 0; }
+    .hero p { color: #c4c6ce; line-height: 1.6; }
+    .hero button, .detail button {
+      margin-top: 24px;
+      border: 0;
+      border-radius: 7px;
+      padding: 13px 22px;
+      background: #ff3155;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    main { padding: 35px 6%; }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0 30px;
+    }
+    input, select {
+      background: #171b28;
+      color: white;
+      border: 1px solid #303648;
+      border-radius: 7px;
+      padding: 13px;
+    }
+    input { flex: 1; min-width: 190px; }
+    h2 { font-size: 23px; margin-bottom: 18px; }
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 20px;
+    }
+    .movie {
+      background: #151925;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+    .movie:hover { transform: translateY(-5px); }
+    .poster {
+      height: 220px;
+      display: flex;
+      align-items: end;
+      padding: 15px;
+      font-size: 21px;
+      font-weight: bold;
+      background: linear-gradient(145deg, #59213b, #171c35);
+    }
+    .movie:nth-child(2n) .poster { background: linear-gradient(145deg, #174c60, #171c35); }
+    .movie:nth-child(3n) .poster { background: linear-gradient(145deg, #725027, #171c35); }
+    .movie-info { padding: 12px; }
+    .movie-info p { color: #9ca3b5; font-size: 13px; margin-top: 7px; }
+    .empty { color: #aaa; padding: 25px 0; }
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #858b9b;
+      background: #10131d;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .detail {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: #000c;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .detail-box {
+      background: #171b28;
+      border: 1px solid #34394b;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .detail-box p { color: #c3c7d2; line-height: 1.6; margin-top: 12px; }
+    .close { float: right; cursor: pointer; color: #ff5570; font-size: 22px; }
+    @media(max-width: 600px) {
+      header { padding: 17px 5%; }
+      nav a { margin-left: 10px; font-size: 12px; }
+      .hero { min-height: 340px; padding: 60px 6%; }
+      main { padding: 28px 5%; }
+      .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .poster { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Magic<span>DR</span></div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#peliculas">Películas</a>
+      <a href="#peliculas">Series</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="tag">BIENVENIDO A MAGICDR</div>
+      <h1>Tu entretenimiento comienza aquí.</h1>
+      <p>Explora películas y series disponibles legalmente y descubre tu próximo entretenimiento favorito.</p>
+      <button onclick="document.getElementById('peliculas').scrollIntoView({behavior:'smooth'})">
+        Explorar catálogo
+      </button>
+    </div>
+  </section>
+
+  <main id="peliculas">
+    <h2>Explora el catálogo</h2>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar películas o series...">
+      <select id="category">
+        <option value="Todos">Todas las categorías</option>
+        <option value="Acción">Acción</option>
+        <option value="Drama">Drama</option>
+        <option value="Comedia">Comedia</option>
+        <option value="Documental">Documental</option>
+      </select>
+    </div>
+    <div class="catalog" id="catalog"></div>
+    <p class="empty" id="empty" hidden>No encontramos resultados.</p>
+  </main>
+
+  <div class="detail" id="detail">
+    <div class="detail-box">
+      <span class="close" onclick="closeDetail()">✕</span>
+      <h2 id="detailTitle"></h2>
+      <p id="detailDescription"></p>
+      <p id="detailCategory"></p>
+      <p>El reproductor estará disponible cuando agreguemos una fuente de contenido autorizada.</p>
+      <button onclick="closeDetail()">Cerrar</button>
+    </div>
+  </div>
+
+  <footer>
+    <strong>MagicDR</strong> — Tu espacio de entretenimiento.<br>
+    Catálogo de demostración. Solo incorporaremos contenido gratuito con autorización o licencia.
+  </footer>
+
+  <script>
+    const movies = [
+      { title: "Aventura salvaje", category: "Acción", type: "Película", description: "Una aventura llena de emoción y descubrimientos." },
+      { title: "Historias de vida", category: "Drama", type: "Serie", description: "Historias humanas que te harán reflexionar." },
+      { title: "Risas sin fin", category: "Comedia", type: "Película", description: "Una selección para disfrutar y reír." },
+      { title: "Nuestro planeta", category: "Documental", type: "Serie", description: "Descubre la naturaleza y sus maravillas." },
+      { title: "Misión especial", category: "Acción", type: "Película", description: "Una misión llena de desafíos." },
+      { title: "Nuevos comienzos", category: "Drama", type: "Serie", description: "Una historia sobre oportunidades y cambios." }
+    ];
+
+    const catalog = document.getElementById("catalog");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+
+    function render() {
+      const term = search.value.toLowerCase();
+      const selected = category.value;
+      const filtered = movies.filter(movie =>
+        movie.title.toLowerCase().includes(term) &&
+        (selected === "Todos" || movie.category === selected)
+      );
+
+      catalog.innerHTML = filtered.map((movie, index) => `
+        <article class="movie" onclick="showDetail(${movies.indexOf(movie)})">
+          <div class="poster">${movie.title}</div>
+          <div class="movie-info">
+            <strong>${movie.title}</strong>
+            <p>${movie.type} · ${movie.category}</p>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("empty").hidden = filtered.length !== 0;
+    }
+
+    function showDetail(index) {
+      const movie = movies[index];
+      document.getElementById("detailTitle").textContent = movie.title;
+      document.getElementById("detailDescription").textContent = movie.description;
+      document.getElementById("detailCategory").textContent = movie.type + " · " + movie.category;
+      document.getElementById("detail").style.display = "flex";
+    }
+
+    function closeDetail() {
+      document.getElementById("detail").style.display = "none";
+    }
+
+    search.addEventListener("input", render);
+    category.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
