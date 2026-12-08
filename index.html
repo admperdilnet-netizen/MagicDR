@@ -54,7 +54,7 @@
     .tile-info strong{font-size:13px}
     .tile-info span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
     .empty{color:#bbb;padding:15px 0}
-    .detail{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:20px}
+    .live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}\n    .live-card{background:linear-gradient(135deg,#202020,#101010);border:1px solid #333;border-radius:6px;padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}\n    .live-card .live-label{font-size:10px;color:#ff6871;font-weight:bold;letter-spacing:1.5px}\n    .live-card h3{font-size:20px;margin:10px 0}\n    .live-card p{font-size:12px;color:#bbb;line-height:1.5}\n    .live-card a{display:inline-block;align-self:flex-start;margin-top:16px;background:#fff;color:#111;text-decoration:none;padding:10px 14px;border-radius:4px;font-weight:bold;font-size:13px}\n    .live-card a:hover{background:#ddd}\n    .detail{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:20px}
     .detail-box{position:relative;width:min(540px,100%);border-radius:8px;overflow:hidden;background:#181818;box-shadow:0 15px 60px #000}
     .detail-art{height:220px;padding:24px;display:flex;align-items:flex-end;background:linear-gradient(0deg,#181818,transparent),linear-gradient(135deg,#651a2b,#101522)}
     .detail-art h2{font-size:36px}
@@ -78,7 +78,7 @@
 <body>
   <header id="header">
     <div class="brand">MagicDR</div>
-    <nav><a href="#inicio">Inicio</a><a href="#peliculas">Películas</a><a href="#series">Series</a></nav>
+    <nav><a href="#inicio">Inicio</a><a href="#peliculas">Películas</a><a href="#series">Series</a><a href="#tv-en-vivo">TV en vivo</a></nav>
     <div class="header-tools"><input class="search" id="search" type="search" placeholder="Buscar..." aria-label="Buscar títulos"></div>
   </header>
 
@@ -115,6 +115,16 @@
   <main>
     <section class="section" id="peliculas"><h2>Películas para descubrir</h2><div class="row" id="moviesRow"></div></section>
     <section class="section" id="series"><h2>Series y documentales</h2><div class="row" id="seriesRow"></div></section>
+    <section class="section" id="tv-en-vivo">
+      <h2>Televisión en vivo</h2>
+      <div class="live-grid">
+        <article class="live-card">
+          <div><span class="live-label">SEÑAL OFICIAL · REPÚBLICA DOMINICANA</span><h3>RTVD en vivo</h3><p>Accede a las señales oficiales RTVD 4, RTVD 17 y RTVD Internacional desde el portal de la televisión pública dominicana.</p></div>
+          <a href="https://rtvd.gob.do/" target="_blank" rel="noopener noreferrer">▶ Ver señal oficial</a>
+        </article>
+      </div>
+      <p class="premiere-note">La señal se abre en el portal oficial del canal. La insertaremos dentro del reproductor MagicDR cuando RTVD publique o autorice una URL de inserción compatible.</p>
+    </section>
     <section class="section" id="resultsSection" hidden><h2>Resultados de búsqueda</h2><div class="row" id="resultsRow"></div><p class="empty" id="empty" hidden>No encontramos títulos con esa búsqueda.</p></section>
   </main>
 
@@ -126,7 +136,7 @@
     </div>
   </div>
 
-  <footer><strong>MagicDR</strong><br>MagicDR comienza con una película abierta de Blender Foundation. Big Buck Bunny se reproduce desde el reproductor oficial de YouTube y se acredita bajo CC BY 3.0. Los demás títulos son fichas de muestra y no tienen reproducción activa todavía.</footer>
+  <footer><strong>MagicDR</strong><br>MagicDR comienza con una película abierta de Blender Foundation. Big Buck Bunny se reproduce desde el reproductor oficial de YouTube y se acredita bajo CC BY 3.0. La sección TV en vivo enlaza al portal oficial de RTVD. Los demás títulos son fichas de muestra y no tienen reproducción activa todavía.</footer>
 
   <script>
     const titles = [
