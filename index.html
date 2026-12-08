@@ -18,8 +18,21 @@
     nav a:hover{color:#aaa}
     .header-tools{margin-left:auto;display:flex;align-items:center;gap:14px}
     .search{width:min(230px,32vw);background:rgba(0,0,0,.7);border:1px solid #777;color:white;padding:10px 12px;border-radius:3px;outline:none}
-    .hero{min-height:590px;display:flex;align-items:center;padding:130px 6% 90px;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.88) 30%,rgba(8,8,8,.18) 75%),linear-gradient(0deg,#080808 0%,transparent 48%),radial-gradient(ellipse at 75% 35%,#7b1821 0%,#33121b 28%,#111 68%)}
-    .hero-copy{max-width:610px}
+    .hero{min-height:610px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,.9fr);align-items:center;gap:38px;padding:125px 5% 88px;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.92) 40%,rgba(8,8,8,.35) 100%),linear-gradient(0deg,#080808 0%,transparent 48%),radial-gradient(ellipse at 78% 35%,#7b1821 0%,#33121b 28%,#111 68%)}
+    .hero-copy{max-width:590px}
+    .premiere-panel{min-width:0;align-self:center}
+    .premiere-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .premiere-heading h2{font-size:19px;letter-spacing:.2px}
+    .premiere-heading span{font-size:10px;letter-spacing:1.6px;color:#ff6670;font-weight:bold}
+    .premiere-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .premiere-card{min-width:0;cursor:pointer;transition:transform .2s}
+    .premiere-card:hover{transform:translateY(-6px)}
+    .premiere-art{height:clamp(190px,23vw,285px);border-radius:5px;display:flex;align-items:flex-end;padding:13px;position:relative;overflow:hidden;box-shadow:0 10px 28px #0008}
+    .premiere-art:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 0%,transparent 75%)}
+    .premiere-art strong{position:relative;font-size:clamp(15px,1.6vw,21px);line-height:1.05;text-shadow:0 2px 7px #000}
+    .premiere-tag{display:inline-block;margin-top:9px;color:#ff777e;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+    .premiere-card p{color:#ddd;font-size:12px;margin-top:5px}
+    .premiere-note{font-size:10px;color:#999;margin-top:12px}
     .eyebrow{color:#ddd;font-size:13px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
     h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:18px 0;letter-spacing:-2px}
     .hero-copy p{max-width:540px;color:#e1e1e1;font-size:17px;line-height:1.55}
@@ -52,10 +65,10 @@
     @media(max-width:700px){
       header{height:62px;padding:0 4%;gap:14px}.brand{font-size:25px}nav{gap:12px}nav a{font-size:12px}
       .search{width:105px;padding:8px;font-size:12px}
-      .hero{min-height:520px;padding:115px 6% 90px;background:linear-gradient(90deg,rgba(8,8,8,.92),rgba(8,8,8,.48)),linear-gradient(0deg,#080808,transparent 70%),radial-gradient(ellipse at 75% 35%,#7b1821,#171018 70%)}
-      .hero-copy p{font-size:15px}.section{padding-left:4%;padding-right:4%}.row{grid-auto-columns:42vw;gap:10px}.poster{height:220px}
+      .hero{min-height:unset;grid-template-columns:1fr;gap:34px;padding:105px 5% 65px;background:linear-gradient(90deg,rgba(8,8,8,.94),rgba(8,8,8,.55)),linear-gradient(0deg,#080808,transparent 70%),radial-gradient(ellipse at 75% 35%,#7b1821,#171018 70%)}
+      .hero-copy p{font-size:15px}.premiere-art{height:210px}.premiere-list{gap:9px}.premiere-heading h2{font-size:17px}.section{padding-left:4%;padding-right:4%}.row{grid-auto-columns:42vw;gap:10px}.poster{height:220px}
     }
-    @media(max-width:420px){nav a:nth-child(3){display:none}.search{width:90px}.hero{min-height:490px}.row{grid-auto-columns:44vw}}
+    @media(max-width:420px){nav a:nth-child(3){display:none}.search{width:90px}.hero{padding-top:100px}.premiere-art{height:165px;padding:9px}.premiere-art strong{font-size:14px}.premiere-card p{font-size:10px}.premiere-list{gap:7px}.row{grid-auto-columns:44vw}}
   </style>
 </head>
 <body>
@@ -75,6 +88,24 @@
         <button class="secondary" onclick="showInfo()">ⓘ Más información</button>
       </div>
     </div>
+    <aside class="premiere-panel" aria-label="Estrenos destacados">
+      <div class="premiere-heading"><h2>Estrenos destacados</h2><span>SELECCIÓN MAGICDR</span></div>
+      <div class="premiere-list">
+        <article class="premiere-card" onclick="showDetail(0)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')showDetail(0)">
+          <div class="premiere-art" style="background:linear-gradient(145deg,#a84a25,#281323 75%)"><strong>Aventura<br>salvaje</strong></div>
+          <span class="premiere-tag">★ Destacado</span><p>Película · Acción</p>
+        </article>
+        <article class="premiere-card" onclick="showDetail(1)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')showDetail(1)">
+          <div class="premiere-art" style="background:linear-gradient(145deg,#355c91,#101321 75%)"><strong>Misterio en<br>la noche</strong></div>
+          <span class="premiere-tag">★ Novedad</span><p>Película · Suspenso</p>
+        </article>
+        <article class="premiere-card" onclick="showDetail(3)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')showDetail(3)">
+          <div class="premiere-art" style="background:linear-gradient(145deg,#17816d,#101b32 75%)"><strong>Nuestro<br>planeta</strong></div>
+          <span class="premiere-tag">★ Destacado</span><p>Serie · Documental</p>
+        </article>
+      </div>
+      <p class="premiere-note">Títulos de muestra. Los estrenos reales se añadirán cuando tengamos fuentes autorizadas.</p>
+    </aside>
   </section>
 
   <main>
