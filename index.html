@@ -1,242 +1,134 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b12">
-  <title>MagicDR | Cine y series</title>
+  <meta name="theme-color" content="#080808">
+  <title>MagicDR | Películas y series</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #090b12;
-      color: #fff;
-      font-family: Arial, sans-serif;
+    :root{--red:#e50914;--bg:#080808;--muted:#b3b3b3}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+    header{height:72px;padding:0 5%;display:flex;align-items:center;gap:38px;position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.25));transition:background .25s}
+    header.scrolled{background:#080808}
+    .brand{font-size:30px;font-weight:900;letter-spacing:-1.5px;color:var(--red);white-space:nowrap}
+    nav{display:flex;gap:22px}
+    nav a{color:#eee;text-decoration:none;font-size:14px}
+    nav a:hover{color:#aaa}
+    .header-tools{margin-left:auto;display:flex;align-items:center;gap:14px}
+    .search{width:min(230px,32vw);background:rgba(0,0,0,.7);border:1px solid #777;color:white;padding:10px 12px;border-radius:3px;outline:none}
+    .hero{min-height:590px;display:flex;align-items:center;padding:130px 6% 90px;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.88) 30%,rgba(8,8,8,.18) 75%),linear-gradient(0deg,#080808 0%,transparent 48%),radial-gradient(ellipse at 75% 35%,#7b1821 0%,#33121b 28%,#111 68%)}
+    .hero-copy{max-width:610px}
+    .eyebrow{color:#ddd;font-size:13px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:18px 0;letter-spacing:-2px}
+    .hero-copy p{max-width:540px;color:#e1e1e1;font-size:17px;line-height:1.55}
+    .hero-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+    button{border:0;border-radius:4px;padding:13px 22px;font-size:15px;font-weight:bold;cursor:pointer}
+    .primary{background:#fff;color:#111}.primary:hover{background:#ddd}
+    .secondary{background:rgba(109,109,110,.72);color:white}.secondary:hover{background:rgba(109,109,110,.48)}
+    main{margin-top:-36px;position:relative;z-index:2;padding-bottom:45px}
+    .section{padding:0 5% 30px}
+    .section h2{font-size:21px;margin:0 0 14px;font-weight:700}
+    .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(145px,17vw);gap:12px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:thin;scrollbar-color:#555 #171717}
+    .tile{position:relative;min-width:0;cursor:pointer;transition:transform .2s ease;transform-origin:center}
+    .tile:hover{transform:scale(1.045);z-index:3}
+    .poster{height:clamp(180px,23vw,270px);border-radius:4px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:14px;background:linear-gradient(145deg,var(--c1),var(--c2) 55%,#090909);isolation:isolate}
+    .poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent 70%);z-index:-1}
+    .poster:after{content:"";position:absolute;width:150%;height:65%;left:-20%;top:-20%;background:radial-gradient(ellipse,rgba(255,255,255,.16),transparent 65%);transform:rotate(-20deg);z-index:-1}
+    .poster-title{font-size:clamp(17px,2vw,24px);font-weight:900;line-height:1.02;text-shadow:0 2px 8px #000;max-width:95%}
+    .tile-info{padding:9px 2px 0}
+    .tile-info strong{font-size:13px}
+    .tile-info span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+    .empty{color:#bbb;padding:15px 0}
+    .detail{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:20px}
+    .detail-box{position:relative;width:min(540px,100%);border-radius:8px;overflow:hidden;background:#181818;box-shadow:0 15px 60px #000}
+    .detail-art{height:220px;padding:24px;display:flex;align-items:flex-end;background:linear-gradient(0deg,#181818,transparent),linear-gradient(135deg,#651a2b,#101522)}
+    .detail-art h2{font-size:36px}
+    .detail-body{padding:8px 24px 26px}
+    .detail-body p{color:#ddd;line-height:1.55;margin:12px 0}
+    .close{position:absolute;right:14px;top:14px;background:#181818;color:#fff;border-radius:50%;width:34px;height:34px;padding:0;font-size:20px}
+    footer{border-top:1px solid #222;padding:28px 5%;color:#777;font-size:12px;line-height:1.7}
+    @media(max-width:700px){
+      header{height:62px;padding:0 4%;gap:14px}.brand{font-size:25px}nav{gap:12px}nav a{font-size:12px}
+      .search{width:105px;padding:8px;font-size:12px}
+      .hero{min-height:520px;padding:115px 6% 90px;background:linear-gradient(90deg,rgba(8,8,8,.92),rgba(8,8,8,.48)),linear-gradient(0deg,#080808,transparent 70%),radial-gradient(ellipse at 75% 35%,#7b1821,#171018 70%)}
+      .hero-copy p{font-size:15px}.section{padding-left:4%;padding-right:4%}.row{grid-auto-columns:42vw;gap:10px}.poster{height:220px}
     }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 6%;
-      background: #10131d;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
-    .logo { font-size: 27px; font-weight: 900; color: #ff3155; }
-    .logo span { color: white; }
-    nav a {
-      color: #ddd;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
-    .hero {
-      min-height: 390px;
-      padding: 85px 7%;
-      background: linear-gradient(90deg, #10131d 15%, #10131dcc 55%, #10131d44),
-      radial-gradient(circle at 80% 40%, #84233d, #171a2a 60%);
-      display: flex;
-      align-items: center;
-    }
-    .hero-content { max-width: 570px; }
-    .tag { color: #ff4967; font-weight: bold; letter-spacing: 2px; }
-    h1 { font-size: clamp(38px, 7vw, 65px); margin: 15px 0; }
-    .hero p { color: #c4c6ce; line-height: 1.6; }
-    .hero button, .detail button {
-      margin-top: 24px;
-      border: 0;
-      border-radius: 7px;
-      padding: 13px 22px;
-      background: #ff3155;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    main { padding: 35px 6%; }
-    .toolbar {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 20px 0 30px;
-    }
-    input, select {
-      background: #171b28;
-      color: white;
-      border: 1px solid #303648;
-      border-radius: 7px;
-      padding: 13px;
-    }
-    input { flex: 1; min-width: 190px; }
-    h2 { font-size: 23px; margin-bottom: 18px; }
-    .catalog {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 20px;
-    }
-    .movie {
-      background: #151925;
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform .2s;
-    }
-    .movie:hover { transform: translateY(-5px); }
-    .poster {
-      height: 220px;
-      display: flex;
-      align-items: end;
-      padding: 15px;
-      font-size: 21px;
-      font-weight: bold;
-      background: linear-gradient(145deg, #59213b, #171c35);
-    }
-    .movie:nth-child(2n) .poster { background: linear-gradient(145deg, #174c60, #171c35); }
-    .movie:nth-child(3n) .poster { background: linear-gradient(145deg, #725027, #171c35); }
-    .movie-info { padding: 12px; }
-    .movie-info p { color: #9ca3b5; font-size: 13px; margin-top: 7px; }
-    .empty { color: #aaa; padding: 25px 0; }
-    footer {
-      text-align: center;
-      padding: 30px 15px;
-      color: #858b9b;
-      background: #10131d;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-    .detail {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      background: #000c;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .detail-box {
-      background: #171b28;
-      border: 1px solid #34394b;
-      border-radius: 12px;
-      padding: 28px;
-      max-width: 440px;
-      width: 100%;
-    }
-    .detail-box p { color: #c3c7d2; line-height: 1.6; margin-top: 12px; }
-    .close { float: right; cursor: pointer; color: #ff5570; font-size: 22px; }
-    @media(max-width: 600px) {
-      header { padding: 17px 5%; }
-      nav a { margin-left: 10px; font-size: 12px; }
-      .hero { min-height: 340px; padding: 60px 6%; }
-      main { padding: 28px 5%; }
-      .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .poster { height: 190px; }
-    }
+    @media(max-width:420px){nav a:nth-child(3){display:none}.search{width:90px}.hero{min-height:490px}.row{grid-auto-columns:44vw}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">Magic<span>DR</span></div>
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#peliculas">Películas</a>
-      <a href="#peliculas">Series</a>
-    </nav>
+  <header id="header">
+    <div class="brand">MagicDR</div>
+    <nav><a href="#inicio">Inicio</a><a href="#peliculas">Películas</a><a href="#series">Series</a></nav>
+    <div class="header-tools"><input class="search" id="search" type="search" placeholder="Buscar..." aria-label="Buscar títulos"></div>
   </header>
 
   <section class="hero" id="inicio">
-    <div class="hero-content">
-      <div class="tag">BIENVENIDO A MAGICDR</div>
-      <h1>Tu entretenimiento comienza aquí.</h1>
-      <p>Explora películas y series disponibles legalmente y descubre tu próximo entretenimiento favorito.</p>
-      <button onclick="document.getElementById('peliculas').scrollIntoView({behavior:'smooth'})">
-        Explorar catálogo
-      </button>
+    <div class="hero-copy">
+      <div class="eyebrow">MagicDR presenta</div>
+      <h1>Historias que te atrapan.</h1>
+      <p>Descubre películas, series y documentales para disfrutar cuando quieras. Explora nuestro catálogo de contenido gratuito y autorizado.</p>
+      <div class="hero-actions">
+        <button class="primary" onclick="document.getElementById('peliculas').scrollIntoView({behavior:'smooth'})">▶ Explorar catálogo</button>
+        <button class="secondary" onclick="showInfo()">ⓘ Más información</button>
+      </div>
     </div>
   </section>
 
-  <main id="peliculas">
-    <h2>Explora el catálogo</h2>
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Buscar películas o series...">
-      <select id="category">
-        <option value="Todos">Todas las categorías</option>
-        <option value="Acción">Acción</option>
-        <option value="Drama">Drama</option>
-        <option value="Comedia">Comedia</option>
-        <option value="Documental">Documental</option>
-      </select>
-    </div>
-    <div class="catalog" id="catalog"></div>
-    <p class="empty" id="empty" hidden>No encontramos resultados.</p>
+  <main>
+    <section class="section" id="peliculas"><h2>Películas para descubrir</h2><div class="row" id="moviesRow"></div></section>
+    <section class="section" id="series"><h2>Series y documentales</h2><div class="row" id="seriesRow"></div></section>
+    <section class="section" id="resultsSection" hidden><h2>Resultados de búsqueda</h2><div class="row" id="resultsRow"></div><p class="empty" id="empty" hidden>No encontramos títulos con esa búsqueda.</p></section>
   </main>
 
-  <div class="detail" id="detail">
+  <div class="detail" id="detail" onclick="if(event.target===this)closeDetail()">
     <div class="detail-box">
-      <span class="close" onclick="closeDetail()">✕</span>
-      <h2 id="detailTitle"></h2>
-      <p id="detailDescription"></p>
-      <p id="detailCategory"></p>
-      <p>El reproductor estará disponible cuando agreguemos una fuente de contenido autorizada.</p>
-      <button onclick="closeDetail()">Cerrar</button>
+      <button class="close" onclick="closeDetail()" aria-label="Cerrar">×</button>
+      <div class="detail-art" id="detailArt"><h2 id="detailTitle"></h2></div>
+      <div class="detail-body"><p id="detailDescription"></p><p id="detailMeta"></p><p>Estamos preparando esta ficha. MagicDR solo añadirá enlaces de reproducción de fuentes gratuitas y autorizadas.</p><button class="primary" onclick="closeDetail()">Entendido</button></div>
     </div>
   </div>
 
-  <footer>
-    <strong>MagicDR</strong> — Tu espacio de entretenimiento.<br>
-    Catálogo de demostración. Solo incorporaremos contenido gratuito con autorización o licencia.
-  </footer>
+  <footer><strong>MagicDR</strong><br>Catálogo de demostración. Los títulos y diseños de esta versión son ilustrativos. El contenido reproducible se incorporará únicamente con autorización o licencia.</footer>
 
   <script>
-    const movies = [
-      { title: "Aventura salvaje", category: "Acción", type: "Película", description: "Una aventura llena de emoción y descubrimientos." },
-      { title: "Historias de vida", category: "Drama", type: "Serie", description: "Historias humanas que te harán reflexionar." },
-      { title: "Risas sin fin", category: "Comedia", type: "Película", description: "Una selección para disfrutar y reír." },
-      { title: "Nuestro planeta", category: "Documental", type: "Serie", description: "Descubre la naturaleza y sus maravillas." },
-      { title: "Misión especial", category: "Acción", type: "Película", description: "Una misión llena de desafíos." },
-      { title: "Nuevos comienzos", category: "Drama", type: "Serie", description: "Una historia sobre oportunidades y cambios." }
+    const titles = [
+      {title:"Aventura salvaje",category:"Acción",type:"Película",description:"Una expedición inesperada se convierte en una aventura llena de retos.",c1:"#8b3a22",c2:"#151525"},
+      {title:"Misterio en la noche",category:"Suspenso",type:"Película",description:"Un secreto cambia todo lo que los protagonistas creían saber.",c1:"#253b65",c2:"#080b16"},
+      {title:"Risas sin fin",category:"Comedia",type:"Película",description:"Una historia ligera para disfrutar y reír.",c1:"#b46b21",c2:"#38152c"},
+      {title:"Nuestro planeta",category:"Documental",type:"Serie",description:"Un recorrido por paisajes y maravillas de nuestro planeta.",c1:"#176b5b",c2:"#101c31"},
+      {title:"Historias de vida",category:"Drama",type:"Serie",description:"Personajes que enfrentan decisiones que pueden cambiar sus vidas.",c1:"#75394f",c2:"#171426"},
+      {title:"Misión especial",category:"Acción",type:"Película",description:"Una misión extraordinaria pone a prueba el valor de un equipo.",c1:"#5a3821",c2:"#111827"},
+      {title:"Caminos nuevos",category:"Drama",type:"Serie",description:"Una nueva oportunidad abre un capítulo inesperado.",c1:"#39577a",c2:"#20162e"},
+      {title:"Planeta azul",category:"Documental",type:"Serie",description:"Explora los ecosistemas y la vida que habita en ellos.",c1:"#16718a",c2:"#10152b"}
     ];
-
-    const catalog = document.getElementById("catalog");
-    const search = document.getElementById("search");
-    const category = document.getElementById("category");
-
-    function render() {
-      const term = search.value.toLowerCase();
-      const selected = category.value;
-      const filtered = movies.filter(movie =>
-        movie.title.toLowerCase().includes(term) &&
-        (selected === "Todos" || movie.category === selected)
-      );
-
-      catalog.innerHTML = filtered.map((movie, index) => `
-        <article class="movie" onclick="showDetail(${movies.indexOf(movie)})">
-          <div class="poster">${movie.title}</div>
-          <div class="movie-info">
-            <strong>${movie.title}</strong>
-            <p>${movie.type} · ${movie.category}</p>
-          </div>
-        </article>
-      `).join("");
-
-      document.getElementById("empty").hidden = filtered.length !== 0;
+    const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function card(item,index){return '<article class="tile" tabindex="0" role="button" onclick="showDetail('+index+')" onkeydown="if(event.key===\'Enter\')showDetail('+index+')"><div class="poster" style="--c1:'+item.c1+';--c2:'+item.c2+'"><div class="poster-title">'+esc(item.title)+'</div></div><div class="tile-info"><strong>'+esc(item.title)+'</strong><span>'+esc(item.type)+' · '+esc(item.category)+'</span></div></article>'}
+    function draw(){
+      document.getElementById("moviesRow").innerHTML=titles.map((x,i)=>({x,i})).filter(o=>o.x.type==="Película").map(o=>card(o.x,o.i)).join("");
+      document.getElementById("seriesRow").innerHTML=titles.map((x,i)=>({x,i})).filter(o=>o.x.type==="Serie").map(o=>card(o.x,o.i)).join("");
     }
-
-    function showDetail(index) {
-      const movie = movies[index];
-      document.getElementById("detailTitle").textContent = movie.title;
-      document.getElementById("detailDescription").textContent = movie.description;
-      document.getElementById("detailCategory").textContent = movie.type + " · " + movie.category;
-      document.getElementById("detail").style.display = "flex";
+    function showDetail(i){
+      const x=titles[i];document.getElementById("detailTitle").textContent=x.title;
+      document.getElementById("detailDescription").textContent=x.description;
+      document.getElementById("detailMeta").textContent=x.type+" · "+x.category;
+      document.getElementById("detailArt").style.background="linear-gradient(0deg,#181818,transparent),linear-gradient(135deg,"+x.c1+","+x.c2+")";
+      document.getElementById("detail").style.display="flex";
     }
-
-    function closeDetail() {
-      document.getElementById("detail").style.display = "none";
-    }
-
-    search.addEventListener("input", render);
-    category.addEventListener("change", render);
-    render();
+    function closeDetail(){document.getElementById("detail").style.display="none"}
+    function showInfo(){alert("MagicDR es una plataforma de descubrimiento de películas y series gratuitas con contenido autorizado.")}
+    document.getElementById("search").addEventListener("input",e=>{
+      const q=e.target.value.trim().toLowerCase(),section=document.getElementById("resultsSection");
+      section.hidden=!q;
+      if(!q)return;
+      const found=titles.map((x,i)=>({x,i})).filter(o=>(o.x.title+" "+o.x.category+" "+o.x.type).toLowerCase().includes(q));
+      document.getElementById("resultsRow").innerHTML=found.map(o=>card(o.x,o.i)).join("");
+      document.getElementById("empty").hidden=found.length>0;
+    });
+    window.addEventListener("scroll",()=>document.getElementById("header").classList.toggle("scrolled",window.scrollY>30));
+    draw();
   </script>
 </body>
 </html>
