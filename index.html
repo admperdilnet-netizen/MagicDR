@@ -59,6 +59,10 @@
     .detail-art{height:220px;padding:24px;display:flex;align-items:flex-end;background:linear-gradient(0deg,#181818,transparent),linear-gradient(135deg,#651a2b,#101522)}
     .detail-art h2{font-size:36px}
     .detail-body{padding:8px 24px 26px}
+    .player-wrap{display:none;position:relative;width:100%;aspect-ratio:16/9;background:#000;margin:8px 0 18px}
+    .player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .watch-note{font-size:12px;color:#aaa;margin:10px 0}
+    .license-note{font-size:11px;color:#aaa;margin-top:12px;line-height:1.5}
     .detail-body p{color:#ddd;line-height:1.55;margin:12px 0}
     .close{position:absolute;right:14px;top:14px;background:#181818;color:#fff;border-radius:50%;width:34px;height:34px;padding:0;font-size:20px}
     footer{border-top:1px solid #222;padding:28px 5%;color:#777;font-size:12px;line-height:1.7}
@@ -118,15 +122,15 @@
     <div class="detail-box">
       <button class="close" onclick="closeDetail()" aria-label="Cerrar">×</button>
       <div class="detail-art" id="detailArt"><h2 id="detailTitle"></h2></div>
-      <div class="detail-body"><p id="detailDescription"></p><p id="detailMeta"></p><p>Estamos preparando esta ficha. MagicDR solo añadirá enlaces de reproducción de fuentes gratuitas y autorizadas.</p><button class="primary" onclick="closeDetail()">Entendido</button></div>
+      <div class="detail-body"><p id="detailDescription"></p><p id="detailMeta"></p><div class="player-wrap" id="playerWrap"><iframe id="videoPlayer" title="Reproductor MagicDR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="watch-note" id="watchNote"></p><p class="license-note" id="licenseNote"></p><button class="primary" id="watchButton" onclick="playTitle()" hidden>▶ Ver ahora</button> <button class="secondary" onclick="closeDetail()">Cerrar</button></div>
     </div>
   </div>
 
-  <footer><strong>MagicDR</strong><br>Catálogo de demostración. Los títulos y diseños de esta versión son ilustrativos. El contenido reproducible se incorporará únicamente con autorización o licencia.</footer>
+  <footer><strong>MagicDR</strong><br>MagicDR comienza con una película abierta de Blender Foundation. Big Buck Bunny se reproduce desde el reproductor oficial de YouTube y se acredita bajo CC BY 3.0. Los demás títulos son fichas de muestra y no tienen reproducción activa todavía.</footer>
 
   <script>
     const titles = [
-      {title:"Aventura salvaje",category:"Acción",type:"Película",description:"Una expedición inesperada se convierte en una aventura llena de retos.",c1:"#8b3a22",c2:"#151525"},
+      {title:"Big Buck Bunny",category:"Animación · Comedia",type:"Película",description:"Un conejo gigante disfruta de una mañana tranquila en el bosque, hasta que tres roedores comienzan a molestarlo. Cortometraje de Blender Foundation.",c1:"#4b8b42",c2:"#151525",videoId:"YE7VzlLtp-4",license:"Creative Commons Atribución 3.0 (CC BY 3.0)",credit:"© copyright 2008, Blender Foundation / www.bigbuckbunny.org",source:"https://peach.blender.org/about/"},
       {title:"Misterio en la noche",category:"Suspenso",type:"Película",description:"Un secreto cambia todo lo que los protagonistas creían saber.",c1:"#253b65",c2:"#080b16"},
       {title:"Risas sin fin",category:"Comedia",type:"Película",description:"Una historia ligera para disfrutar y reír.",c1:"#b46b21",c2:"#38152c"},
       {title:"Nuestro planeta",category:"Documental",type:"Serie",description:"Un recorrido por paisajes y maravillas de nuestro planeta.",c1:"#176b5b",c2:"#101c31"},
@@ -141,14 +145,27 @@
       document.getElementById("moviesRow").innerHTML=titles.map((x,i)=>({x,i})).filter(o=>o.x.type==="Película").map(o=>card(o.x,o.i)).join("");
       document.getElementById("seriesRow").innerHTML=titles.map((x,i)=>({x,i})).filter(o=>o.x.type==="Serie").map(o=>card(o.x,o.i)).join("");
     }
+    let selectedTitle=null;
     function showDetail(i){
-      const x=titles[i];document.getElementById("detailTitle").textContent=x.title;
+      const x=titles[i];selectedTitle=x;
+      document.getElementById("detailTitle").textContent=x.title;
       document.getElementById("detailDescription").textContent=x.description;
       document.getElementById("detailMeta").textContent=x.type+" · "+x.category;
       document.getElementById("detailArt").style.background="linear-gradient(0deg,#181818,transparent),linear-gradient(135deg,"+x.c1+","+x.c2+")";
+      document.getElementById("playerWrap").style.display="none";
+      document.getElementById("videoPlayer").src="";
+      document.getElementById("watchButton").hidden=!x.videoId;
+      document.getElementById("watchNote").textContent=x.videoId?"Reproducción incrustada desde el canal oficial de Blender en YouTube.":"Reproducción pendiente: añadiremos el reproductor cuando confirmemos una fuente autorizada para este título.";
+      document.getElementById("licenseNote").textContent=x.license?x.license+" · "+x.credit+" · Fuente y condiciones: "+x.source:"";
       document.getElementById("detail").style.display="flex";
     }
-    function closeDetail(){document.getElementById("detail").style.display="none"}
+    function playTitle(){
+      if(!selectedTitle||!selectedTitle.videoId||! /^[A-Za-z0-9_-]{11}$/.test(selectedTitle.videoId))return;
+      document.getElementById("videoPlayer").src="https://www.youtube-nocookie.com/embed/"+selectedTitle.videoId+"?autoplay=1&rel=0";
+      document.getElementById("playerWrap").style.display="block";
+      document.getElementById("watchButton").hidden=true;
+    }
+    function closeDetail(){document.getElementById("videoPlayer").src="";document.getElementById("playerWrap").style.display="none";document.getElementById("detail").style.display="none";}
     function showInfo(){alert("MagicDR es una plataforma de descubrimiento de películas y series gratuitas con contenido autorizado.")}
     document.getElementById("search").addEventListener("input",e=>{
       const q=e.target.value.trim().toLowerCase(),section=document.getElementById("resultsSection");
